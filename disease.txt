@@ -1,0 +1,26 @@
+% --- Knowledge Base: Symptoms and Diseases ---
+
+% disease(Disease, ListOfSymptoms)
+disease(flu, [fever, cough, headache, fatigue]).
+disease(cold, [cough, sneezing, mild_fever, runny_nose]).
+disease(malaria, [fever, chills, sweating, headache, nausea]).
+disease(diabetes, [frequent_urination, increased_thirst, fatigue, blurred_vision]).
+disease(hypertension, [headache, dizziness, blurred_vision, nosebleed]).
+
+% --- Rules: Diagnosis based on symptoms ---
+
+% Check if all elements of SubList are in List
+has_symptoms([], _).
+has_symptoms([Symptom|Rest], Symptoms) :-
+    member(Symptom, Symptoms),
+    has_symptoms(Rest, Symptoms).
+
+% Diagnose disease based on reported symptoms
+diagnose(Symptoms, Disease) :-
+    disease(Disease, DiseaseSymptoms),
+    has_symptoms(Symptoms, DiseaseSymptoms),
+    write('Possible disease: '), write(Disease), nl.
+
+% For unknown diseases
+diagnose(Symptoms, _) :-
+    write('No exact match found for symptoms: '), write(Symptoms), nl.
